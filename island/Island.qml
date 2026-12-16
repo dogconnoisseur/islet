@@ -12,9 +12,11 @@ Item {
     required property var window
     // Shrunk to a dot (SUPER+I): only while resting; pop-ups (notifications, volume, …) still
     // show as usual. The dot takes no clicks, so whatever is under it can be clicked.
-    readonly property bool dot: IslandState.dotted && !IslandState.expanded
-        && ["idle", "media", "claude", "timer"].includes(mode)
-    readonly property Item hitbox: dot ? null : pill
+    readonly property bool resting: !IslandState.expanded && ["idle", "media", "claude", "timer"].includes(mode)
+    readonly property bool dot: IslandState.dotted && resting
+    // Settings → Island → "Clicks go through the resting pill": the dot's click-through at full
+    // size. Pop-ups (a notification, the volume) and the open dashboard still take the pointer.
+    readonly property Item hitbox: dot || (Config.clickThrough && resting) ? null : pill
     readonly property Item bubbleHitbox: bubble.shown ? bubble : null
 
     readonly property string mode: IslandState.mode
@@ -322,7 +324,7 @@ Item {
             onHoveredChanged: {
                 blocked = false
                 if (hovered) {
-                    hoverDelay.restart()
+                    if (Config.hoverDelay >= 0) hoverDelay.restart()   // -1: hover never opens it
                 } else {
                     hoverDelay.stop()
                     if (counted) {
@@ -334,7 +336,7 @@ Item {
         }
         Timer {
             id: hoverDelay
-            interval: Config.hoverDelay
+            interval: Math.max(0, Config.hoverDelay)
             onTriggered: {
                 // Not under a pop-up: resting on the launcher isn't hovering the island, or its
                 // closing would show the dashboard for a frame
