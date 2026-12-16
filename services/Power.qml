@@ -90,7 +90,8 @@ Singleton {
     // meanwhile); Hyprland's blur and shadows off (scripts/power saver); the Claude spinner and
     // shimmer still (Claude.qml, ClaudeView.qml)
     readonly property bool saving: Config.batterySaver && Battery.available && !Battery.pluggedIn
-    property string profileBefore: ""
+    // In system.json (Config.saverProfileBefore), not in memory: power-profiles-daemon keeps
+    // power-saver across a reboot, so a restart on battery must still know what to go back to
     onSavingChanged: saverApply.restart()
     // A moment after a change, and after startup's reads (the profile, power-profiles-daemon)
     Timer {
@@ -101,11 +102,11 @@ Singleton {
             Quickshell.execDetached([root.script, "saver", root.saving ? "on" : "off"])
             if (!root.hasProfiles || !root.profile) return
             if (root.saving && root.profile !== "low-power") {
-                root.profileBefore = root.profile
+                Config.saverProfileBefore = root.profile
                 root.setProfile("low-power")
-            } else if (!root.saving && root.profileBefore) {
-                if (root.profile === "low-power") root.setProfile(root.profileBefore)
-                root.profileBefore = ""
+            } else if (!root.saving && Config.saverProfileBefore) {
+                if (root.profile === "low-power") root.setProfile(Config.saverProfileBefore)
+                Config.saverProfileBefore = ""
             }
         }
     }
