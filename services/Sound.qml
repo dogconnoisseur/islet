@@ -22,6 +22,50 @@ Singleton {
     PwObjectTracker { objects: root.open ? root.devices : [] }
 
     function label(n) { return n?.description || n?.nickname || n?.name || "" }
+    // Short, for the dashboard's tile: where the sound goes ("Speakers", "Headphones"), as GNOME
+    // does, rather than PipeWire's "Built-in Audio Analog Stereo". Only when the device has a
+    // choice of ports, or it's HDMI: a USB or Bluetooth device's one port says nothing ("Analog
+    // Output"), so those keep their own name. The picker keeps the full names.
+    function shortLabel(n) {
+        const p = ports[n?.name ?? ""]
+        return p && (p.count > 1 || /hdmi|displayport/i.test(p.name)) ? p.description : label(n)
+    }
+
+    // The active port of each output (pactl, part of PipeWire's Pulse layer), read again when an
+    // output or a card changes: plugging headphones in switches the port.
+    //   { "<node name>": { name, description, count } }
+    property var ports: ({})
+    Process {
+        id: portRead
+        running: true
+        command: ["pactl", "--format=json", "list", "sinks"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let sinks
+                try { sinks = JSON.parse(text) } catch (e) { return }
+                const out = {}
+                for (const s of sinks) {
+                    const p = (s.ports ?? []).find(p => p.name === s.active_port)
+                    if (p) out[s.name] = { name: p.name, description: p.description, count: s.ports.length }
+                }
+                if (JSON.stringify(out) !== JSON.stringify(root.ports)) root.ports = out
+            }
+        }
+    }
+    // pactl itself, not under a shell: Quickshell stops it on a reload, and nothing is left behind
+    Process {
+        id: portWatch
+        running: true
+        command: ["pactl", "subscribe"]
+        stdout: SplitParser {
+            onRead: line => { if (/ on (sink|card) /.test(line)) portAgain.restart() }
+        }
+        // PipeWire restarted (pactl subscribe ends with it): start again in a moment, and read
+        onExited: portRetry.start()
+    }
+    // A burst of events (a card switching ports sends several): read once, at the end
+    Timer { id: portAgain; interval: 200; onTriggered: portRead.running = true }
+    Timer { id: portRetry; interval: 3000; onTriggered: { portWatch.running = true; portAgain.restart() } }
     function isDefault(n) { return n === output || n === input }
     function bluetooth(n) { return (n?.name ?? "").startsWith("bluez_") }
     function icon(n) {

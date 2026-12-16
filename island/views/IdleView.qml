@@ -385,7 +385,7 @@ View {
                 id: soundTile
                 icon: Audio.muted ? Theme.icons.volMute : Sound.output ? Sound.icon(Sound.output) : Theme.icons.volMute
                 iconColor: Audio.muted ? Theme.fgDim : Theme.icon
-                title: Sound.output ? Sound.label(Sound.output) : "No output"
+                title: Sound.output ? Sound.shortLabel(Sound.output) : "No output"
                 subtitle: Audio.muted ? "Muted" : `Volume ${Math.round(Audio.volume * 100)}%`
                 progress: Audio.muted ? -1 : Audio.volume
                 progressColor: Theme.fg
