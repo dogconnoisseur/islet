@@ -45,10 +45,6 @@ Most windows can also be opened over IPC: `qs ipc -p <islet folder> call <target
 - **Gallery:** right-click the desktop → Gadgets…, or "gadgets" in the launcher. Click (or `h/l` and Enter) to add or remove a gadget, `r` resets positions. Hover a gadget for × to close it, and "Show gadgets" in the launcher brings them back. Positions are saved in `~/.local/share/islet/gadgets.json`.
 - **Refresh:** GitHub every 10 minutes, weather every 30, the sun's position every 5.
 
-## Overview (the top-right corner)
-
-Every workspace with its windows as app icons. Drag windows between workspaces. Also opens from the top-right hot corner.
-
 ## Settings (`SUPER+,`)
 
 Also in the launcher's apps and other launchers (`~/.local/share/applications/islet-settings.desktop`), or `call settings open`. Press `/` to search every setting, `1`–`9` and `0` to switch pages, and `h` from a page's left edge to reach the page list.
@@ -57,7 +53,7 @@ Also in the launcher's apps and other launchers (`~/.local/share/applications/is
 |---|---|
 | Profile | Your display name (`profile.json`) and picture from `~/Pictures`: picking one opens a crop pop-up (drag or `h/j/k/l` to move, scroll or `+`/`-` to zoom, Enter to use), saved to `~/.face` (`scripts/face`). The terminal logo: fastfetch's (Christmas tree, your distribution's, its small one, or none), or a picture or text file of yours (`c` for the file dialog, or drop one on the live preview; a picture is made ASCII art in the accent), via `scripts/theme logo` / `logofile` |
 | Appearance | Colour theme for the shell and apps, wallpaper from `~/Pictures/Wallpapers`, or another folder ("Change folder…" or `c` opens the desktop's folder dialog: Nautilus with `xdg-desktop-portal-gnome`), and the cursor (each installed theme as a card with its arrow, hand, text beam and busy cursors, drawn by `scripts/cursors`; and its size) |
-| Island | Position, rest as a dot, hover delay, hot corner, which pop-ups show and for how long (`island.json`) |
+| Island | Position, rest as a dot, hover delay, which pop-ups show and for how long (`island.json`) |
 | Wi-Fi & Bluetooth | Turn them on or off, connect to networks and devices, forget them, enter passwords |
 | Keyboard & Touchpad | Layouts, Caps Lock, key repeat, tap to click, natural scrolling, palm rejection, pointer speed, TrackPoint (`scripts/input` writes `~/.config/hypr/islet-input.lua`) |
 | Date & Time | 12 or 24-hour clock, time zone, time sync |

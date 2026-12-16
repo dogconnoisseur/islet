@@ -15,7 +15,6 @@ Singleton {
     property alias bottom: island.bottom                // at the bottom edge, growing upward (SUPER+ALT+Down/Up)
     property alias hoverDelay: island.hoverDelay        // ms the pointer must rest on the island before it opens; -1 never
     property alias clickThrough: island.clickThrough    // the resting pill takes no hover or clicks
-    property alias hotCorner: island.hotCorner          // the top-right corner opens the overview
     property alias split: island.split                  // a second activity in a bubble beside the island
     // Pop-ups: what the island announces
     property alias showNotifications: island.showNotifications
@@ -107,7 +106,6 @@ Singleton {
             property bool bottom: false
             property int hoverDelay: 300
             property bool clickThrough: false
-            property bool hotCorner: true
             property bool split: true
             property bool showNotifications: true
             property bool showFocusEvents: true

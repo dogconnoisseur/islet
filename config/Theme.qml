@@ -86,10 +86,6 @@ Singleton {
     readonly property color dangerText: Qt.lighter(red, 1.3)
     // A dark backing with the theme's tint, for a menu or label that must read over anything
     readonly property color popover: island   // menus and popups: solid, like every surface
-    // A window's tile in the overview: a step up from the island's dark, and toward the accent
-    // under the pointer
-    readonly property color tile: Qt.alpha(Qt.lighter(island, 1.5), 0.92)
-    readonly property color tileHover: Qt.alpha(Qt.tint(Qt.lighter(island, 1.5), Qt.alpha(accent, 0.18)), 0.95)
     // Text and icons on an accent fill (a picked option, today, a checkmark, selected text):
     // white, or the dark ink if a theme's accent is too light for it
     readonly property color onAccent: 0.299 * accent.r + 0.587 * accent.g + 0.114 * accent.b > 0.65 ? ink : "#ffffff"
@@ -117,7 +113,7 @@ Singleton {
     readonly property int fontTitle: 15      // a card's or pop-up's main line, search fields
     readonly property int fontHeading: 17    // a Settings page's title
     // Glyph sizes, in step with the text beside them: inline marks, the default (rows, tiles),
-    // buttons, media controls, the large ones (About, the mirror, the overview)
+    // buttons, media controls, the large ones (About, the mirror)
     readonly property int iconSmall: 12
     readonly property int iconMedium: 15
     readonly property int iconLarge: 18
@@ -140,7 +136,7 @@ Singleton {
     readonly property int easeBoth: Easing.InOutCubic // a move that runs both ways (the power bar)
     readonly property int easePop: Easing.OutBack     // the island's playful pops
     readonly property int easeLoop: Easing.InOutSine  // breathing loops
-    // A panel or menu opening (the overview, the cheat sheet, a menu): it fades in
+    // A panel or menu opening (the cheat sheet, a menu): it fades in
     // over motionFast while growing from this scale (motionMedium; a menu, motionFast)
     readonly property real enterScale: 0.96
 

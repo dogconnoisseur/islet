@@ -23,7 +23,6 @@ When two things are going on at once (music, a timer, a recording, Claude Code),
 |---|---|
 | `SUPER+Space` | Launcher: apps, calculator, clipboard `>`, emoji `:`, windows `/`, notes `;`, timers, shifts |
 | `SUPER+D` | Dashboard: Wi-Fi, Bluetooth, sound, media, Claude usage, next shift, GitHub reviews, calendar |
-| `SUPER+N` | Workspace overview (or the top-right hot corner) |
 | `SUPER+G` | Desktop gadgets: GitHub contributions, unpushed projects, what to wear, daylight |
 | `SUPER+L` | Lock screen |
 | `SUPER+,` | Settings |
@@ -39,9 +38,9 @@ See [docs/features.md](docs/features.md) for the details of each feature.
 | | |
 |---|---|
 | ![Dashboard](docs/screenshots/dashboard.webp) Dashboard | ![Launcher](docs/screenshots/launcher.webp) Launcher |
-| ![Overview](docs/screenshots/overview.webp) Workspace overview | ![Settings](docs/screenshots/settings.webp) Settings |
-| ![Calendar](docs/screenshots/calendar.webp) Calendar with shifts | ![Gadgets](docs/screenshots/gadgets.webp) Desktop gadgets |
-| ![Gadget gallery](docs/screenshots/gallery.webp) Gadget gallery | ![About](docs/screenshots/about.webp) Settings: About |
+| ![Settings](docs/screenshots/settings.webp) Settings | ![Calendar](docs/screenshots/calendar.webp) Calendar with shifts |
+| ![Gadgets](docs/screenshots/gadgets.webp) Desktop gadgets | ![Gadget gallery](docs/screenshots/gallery.webp) Gadget gallery |
+| ![About](docs/screenshots/about.webp) Settings: About | |
 
 ![Cheat sheet](docs/screenshots/cheatsheet.webp)
 
@@ -76,7 +75,7 @@ scripts/start      # or log out and back in
 | `services/` | Data singletons (audio, media, network, battery…) and `IslandState`, which picks what the island shows |
 | `config/` | `Theme`, `Config` and `Shortcuts` |
 | `desktop/`, `gadgets/` | Desktop icons and gadgets |
-| `overview/`, `lock/`, `cheatsheet/`, `settings/` | The other windows |
+| `lock/`, `cheatsheet/`, `settings/` | The other windows |
 | `components/` | Shared widgets |
 | `themes/` | Colour themes and the per-app templates `scripts/theme` fills in |
 | `scripts/` | Install, start, theme, power and data helpers |

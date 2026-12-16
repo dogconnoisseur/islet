@@ -10,7 +10,6 @@ import qs.island
 import qs.desktop
 import qs.gadgets
 import qs.cheatsheet
-import qs.overview
 import qs.settings
 import qs.store
 import qs.config
@@ -49,12 +48,5 @@ ShellRoot {
             color: Theme.island
             LockContent { anchors.fill: parent }
         }
-    }
-
-    // Workspace overview (SUPER+N, or the top-right hot corner).
-    OverviewWindow {}
-    Variants {
-        model: Quickshell.screens
-        HotCorner {}
     }
 }

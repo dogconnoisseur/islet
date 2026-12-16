@@ -100,9 +100,6 @@ hl.bind("SUPER + period", hl.dsp.exec_cmd("qs ipc -p " .. shellDir .. " call lau
 -- icons the keyboard: h/j/k/l to move, Enter to open, Esc to let go.
 hl.bind("SUPER + H", hl.dsp.exec_cmd("qs ipc -p " .. shellDir .. " call desktop reveal"))
 
--- The workspace overview opens from the top-right corner (rest the pointer there); from the
--- keyboard, SUPER+Tab shows the workspaces in the island instead.
-
 -- Work schedule in the island (press again to close): j/k day, h/l week, a add, x remove.
 hl.bind("SUPER + Y", hl.dsp.exec_cmd("qs ipc -p " .. shellDir .. " call shifts toggle"))
 
