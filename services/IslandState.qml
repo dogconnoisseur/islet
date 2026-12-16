@@ -42,7 +42,7 @@ Singleton {
         Recorder.recording ? "recording" : "",
         Countdown.active ? "timer" : "",
         Claude.state !== "" ? "claude" : "",
-        Media.active ? "media" : ""
+        Config.showMedia && Media.active ? "media" : ""
     ].filter(a => a !== "")
     property string preferred: ""
     onActivitiesChanged: if (preferred !== "" && !activities.includes(preferred)) preferred = ""

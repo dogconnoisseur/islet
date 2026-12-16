@@ -818,6 +818,7 @@ Singleton {
             { group: "Pop-ups", key: "showCaptures", title: "Screenshots and recordings", detail: "The preview you can click to open" },
             { group: "Pop-ups", key: "showClaude", title: "Claude Code", detail: "When it needs you, when a long turn is done, high usage" },
             { group: "Pop-ups", key: "showShifts", title: "Work shift reminders", detail: "An hour and 15 minutes before" },
+            { group: "Pop-ups", key: "showMedia", title: "Now playing", detail: "The cover and title in the pill while music or a video plays. Off: the pill stays the clock, and the controls are still in the dashboard" },
             { group: "Pop-ups", key: "showDownloads", title: "Downloads", detail: "How far a browser download has got, in the bubble beside the island, and when it's done (click to open)" },
             { group: "Pop-ups", key: "showDrives", title: "USB drives and SD cards", detail: "Plugged in (click to open), safe to remove after ejecting, or pulled out without ejecting" },
             { group: "Pop-ups", key: "showAttention", title: "Apps asking for attention", detail: "A terminal bell, a browser or chat wanting you. Click to go to the window" },

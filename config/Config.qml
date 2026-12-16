@@ -29,6 +29,7 @@ Singleton {
     property alias showClaude: island.showClaude        // Claude Code needs you, is done, usage
     property alias showShifts: island.showShifts        // work shift reminders
     property alias showCommands: island.showCommands    // a long terminal command finished (scripts/island-hook.sh)
+    property alias showMedia: island.showMedia          // music or a video playing: cover and title in the pill
     property alias showDownloads: island.showDownloads  // browser downloads: progress in the bubble, finished
     property alias showAttention: island.showAttention  // an app asks for attention (a terminal bell, a browser)
     property alias showDrives: island.showDrives        // a USB drive or SD card plugged in, ejected, pulled out
@@ -118,6 +119,7 @@ Singleton {
             property bool showClaude: true
             property bool showShifts: true
             property bool showCommands: true
+            property bool showMedia: true
             property bool showDownloads: true
             property bool showAttention: true
             property bool showDrives: true
