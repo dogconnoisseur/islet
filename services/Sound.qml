@@ -52,11 +52,13 @@ Singleton {
             }
         }
     }
-    // pactl itself, not under a shell: Quickshell stops it on a reload, and nothing is left behind
+    // pactl itself, not under a shell, so Quickshell stops it on a reload; and with a parent-death
+    // signal (setpriv, util-linux), so it also ends when the shell quits or is killed. Without it
+    // pactl outlives the shell, waiting on an event it can no longer write anywhere.
     Process {
         id: portWatch
         running: true
-        command: ["pactl", "subscribe"]
+        command: ["setpriv", "--pdeathsig", "TERM", "pactl", "subscribe"]
         stdout: SplitParser {
             onRead: line => { if (/ on (sink|card) /.test(line)) portAgain.restart() }
         }
