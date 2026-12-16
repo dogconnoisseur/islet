@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.config
 import qs.components
+import qs.settings
 
 // A small status card in the island's hover view (same style as the media row).
 Rectangle {
@@ -40,13 +41,13 @@ Rectangle {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 2
-            Label {
+            UiLabel {
                 Layout.fillWidth: true
                 text: tile.title
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
             }
-            Label {
+            UiLabel {
                 Layout.fillWidth: true
                 text: tile.subtitle
                 elide: Text.ElideRight

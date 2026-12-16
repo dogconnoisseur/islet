@@ -7,6 +7,7 @@ import Quickshell.Services.SystemTray
 import qs.config
 import qs.services
 import qs.components
+import qs.settings
 
 View {
     id: v
@@ -38,7 +39,8 @@ View {
         }
 
         // The date dimmer than the time, with room between them, so the pill reads as the time
-        Label {
+        UiLabel {
+            mono: true          // beside the resting time (RestTime), in the same font
             anchors.verticalCenter: parent.verticalCenter
             rightPadding: 9
             text: Qt.formatDateTime(clock.date, "ddd d MMM")
@@ -58,7 +60,7 @@ View {
                 leftPadding: 8
                 spacing: 5
                 WorkIcon { anchors.verticalCenter: parent.verticalCenter; size: Theme.iconMedium }
-                Label {
+                UiLabel {
                     height: parent.height
                     verticalAlignment: Text.AlignVCenter
                     text: Shifts.today ? Shifts.short(Shifts.today.start) + "–" + Shifts.short(Shifts.today.end) : ""
@@ -83,8 +85,9 @@ View {
         opacity: v.expanded ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.motionFast } }
 
-        Label {
+        UiLabel {
             Layout.alignment: Qt.AlignHCenter
+            mono: true          // the big clock keeps the terminal font; the words around it use Geist
             text: Qt.formatDateTime(clock.date, Config.timeFormat)
             font.pixelSize: 30
             font.weight: Font.DemiBold
@@ -94,7 +97,7 @@ View {
             id: dateSlot
             Layout.fillWidth: true
             implicitHeight: dateLabel.implicitHeight + (62 - dateLabel.implicitHeight) * v.powerShown
-            Label {
+            UiLabel {
                 id: dateLabel
                 anchors.horizontalCenter: parent.horizontalCenter
                 // Room for the keyboard's ring, as the shift line has
@@ -199,7 +202,7 @@ View {
                 }
             }
             // The highlighted button's name ("Reboot?" in red while it waits for the second press)
-            Label {
+            UiLabel {
                 anchors.top: powerBar.bottom
                 anchors.topMargin: 4
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -227,7 +230,7 @@ View {
             HoverHandler { cursorShape: Qt.PointingHandCursor }
             TapHandler { onTapped: Shifts.show() }
             WorkIcon { anchors.verticalCenter: parent.verticalCenter; size: Theme.iconMedium }
-            Label {
+            UiLabel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: !parent.s ? ""
                     : parent.s === Shifts.current ? "On shift until " + Shifts.time(parent.s.end)
@@ -259,7 +262,7 @@ View {
                 anchors.centerIn: parent
                 spacing: 6
                 Icon { size: Theme.iconSmall; text: Theme.icons.bell }
-                Label {
+                UiLabel {
                     text: `${Notifs.count} notification${Notifs.count > 1 ? "s" : ""}`
                     font.pixelSize: Theme.fontLabel
                 }
@@ -291,7 +294,7 @@ View {
                 anchors.centerIn: parent
                 spacing: 6
                 Icon { size: Theme.iconSmall; text: Theme.icons.github; color: Github.reviews > 0 ? Theme.accentLight : Theme.icon }
-                Label { text: Github.summary; font.pixelSize: Theme.fontLabel }
+                UiLabel { text: Github.summary; font.pixelSize: Theme.fontLabel }
             }
             MouseArea {
                 id: ghMouse
@@ -451,7 +454,7 @@ View {
                     }
                 }
             }
-            Label {
+            UiLabel {
                 anchors { left: trayIcons.right; right: parent.right; leftMargin: 10; rightMargin: 14; verticalCenter: parent.verticalCenter }
                 horizontalAlignment: Text.AlignRight
                 text: trayRow.named ? Tray.label(trayRow.named) : ""
@@ -532,8 +535,8 @@ View {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 0
-                    Label { Layout.fillWidth: true; text: Media.title; font.weight: Font.DemiBold }
-                    Label {
+                    UiLabel { Layout.fillWidth: true; text: Media.title; font.weight: Font.DemiBold }
+                    UiLabel {
                         Layout.fillWidth: true
                         text: Media.artist || (Media.player?.identity ?? "")
                         color: Theme.fgDim
@@ -552,7 +555,7 @@ View {
                 Layout.rightMargin: 4
                 visible: Media.length > 0
                 spacing: 8
-                Label { text: v.fmt(Media.position); color: Theme.fgDim; font.pixelSize: Theme.fontSmall }
+                UiLabel { mono: true; text: v.fmt(Media.position); color: Theme.fgDim; font.pixelSize: Theme.fontSmall }
                 Track {
                     Layout.fillWidth: true
                     implicitHeight: 4
@@ -560,7 +563,7 @@ View {
                     interactive: Media.player?.canSeek ?? false
                     onMoved: val => Media.seek(val)
                 }
-                Label { text: v.fmt(Media.length); color: Theme.fgDim; font.pixelSize: Theme.fontSmall }
+                UiLabel { mono: true; text: v.fmt(Media.length); color: Theme.fgDim; font.pixelSize: Theme.fontSmall }
             }
             }
         }
@@ -590,8 +593,8 @@ View {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
-                        Label { Layout.fillWidth: true; text: Countdown.label; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                        Label {
+                        UiLabel { Layout.fillWidth: true; text: Countdown.label; font.weight: Font.DemiBold; elide: Text.ElideRight }
+                        UiLabel {
                             Layout.fillWidth: true
                             text: (Countdown.pomodoro ? "Pomodoro · round " + Countdown.round + "  ·  " : "")
                                   + Countdown.describe(Countdown.total) + (Countdown.paused ? "  ·  paused" : "")
@@ -600,7 +603,7 @@ View {
                             elide: Text.ElideRight
                         }
                     }
-                    Label {
+                    UiLabel {
                         text: Countdown.clock(Countdown.left)
                         font.pixelSize: 24
                         font.weight: Font.DemiBold
@@ -638,7 +641,7 @@ View {
                                     text: modelData === "add" ? Theme.icons.plus : modelData === "cancel" ? Theme.icons.stop
                                         : Countdown.paused ? Theme.icons.play : Theme.icons.pause
                                 }
-                                Label {
+                                UiLabel {
                                     anchors.verticalCenter: parent.verticalCenter
                                     font.pixelSize: Theme.fontLabel
                                     text: modelData === "add" ? "+1 min" : modelData === "cancel" ? "Cancel"
@@ -683,13 +686,13 @@ View {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
-                        Label {
+                        UiLabel {
                             Layout.fillWidth: true
                             text: Nvim.current?.project ?? ""
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
                         }
-                        Label {
+                        UiLabel {
                             Layout.fillWidth: true
                             text: [Nvim.errors > 0 ? Nvim.errors + (Nvim.errors > 1 ? " errors" : " error") : "",
                                    Nvim.warnings > 0 ? Nvim.warnings + (Nvim.warnings > 1 ? " warnings" : " warning") : ""]
@@ -788,8 +791,8 @@ View {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
-                        Label { Layout.fillWidth: true; text: Runner.name; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                        Label {
+                        UiLabel { Layout.fillWidth: true; text: Runner.name; font.weight: Font.DemiBold; elide: Text.ElideRight }
+                        UiLabel {
                             Layout.fillWidth: true
                             text: Runner.error ? "Failed · " + (Runner.error.rel ? Runner.error.rel + ":" + Runner.error.line : Runner.kind || "error")
                                 : (Runner.kind ? Runner.kind + " · " : "") + (Runner.running ? "running" : "finished")
@@ -870,13 +873,13 @@ View {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
-                        Label {
+                        UiLabel {
                             Layout.fillWidth: true
                             text: Claude.label
                             color: Claude.state === "waiting" ? Theme.accentLight : Theme.fg
                             font.weight: Font.DemiBold
                         }
-                        Label {
+                        UiLabel {
                             Layout.fillWidth: true
                             text: Claude.agentName + "  ·  " + (Claude.project || "session") + "  ·  " + Claude.fmt(Claude.elapsed)
                             color: Theme.fgDim
@@ -891,7 +894,7 @@ View {
                 }
                 Repeater {
                     model: v.hasClaude ? Claude.recent : []
-                    Label {
+                    UiLabel {
                         required property string modelData
                         Layout.fillWidth: true
                         Layout.leftMargin: 26
@@ -902,7 +905,7 @@ View {
                 }
 
                 // Title when Claude isn't working (the status row above is hidden then)
-                Label {
+                UiLabel {
                     visible: !v.hasClaude
                     text: "✻  Claude usage"
                     color: Theme.accentLight
@@ -921,7 +924,7 @@ View {
                         Layout.topMargin: v.hasClaude && index === 0 ? 4 : 0
                         required property int index
                         spacing: 8
-                        Label {
+                        UiLabel {
                             Layout.preferredWidth: 52
                             text: modelData.name
                             color: Theme.fgDim
@@ -934,7 +937,7 @@ View {
                             value: modelData.pct / 100
                             fill: modelData.pct >= 95 ? Theme.red : modelData.pct >= 80 ? Theme.orange : Theme.accent
                         }
-                        Label {
+                        UiLabel {
                             text: Math.round(modelData.pct) + "%"
                             font.pixelSize: Theme.fontSmall
                             font.weight: Font.DemiBold
@@ -949,7 +952,7 @@ View {
                                 size: Theme.iconSmall
                                 color: Theme.icon
                             }
-                            Label {
+                            UiLabel {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: Claude.resetText(modelData.reset)
                                 color: Theme.fgDim
