@@ -10,7 +10,7 @@ import qs.components
 // redraws the pill constantly) and there are no icons (they look clickable). Hovering opens the dashboard, which has the real controls.
 View {
     id: v
-    property real restWidth: Theme.idleWidth   // set by Island to the date/time pill's width
+    property real restWidth: Theme.idleWidth   // set by Island to the resting pill's width
     // The resting pill's padding. From where the icon's slot is going, not where it is mid-way,
     // so the island springs once rather than chasing it.
     wantW: Math.max(Theme.idleWidth, (playingShown ? iconSlotW : 0) + textSwap.width + 32)
@@ -127,13 +127,8 @@ View {
                 id: clockRow
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !v.showTitle
-                Label {
-                    anchors.verticalCenter: parent.verticalCenter
-                    rightPadding: 9
-                    text: Qt.formatDateTime(mediaClock.date, "ddd d MMM")
-                    color: Theme.fgSoft
-                }
-                // The island is the only clock, so keep the time visible while playing
+                // The island is the only clock, so keep the time visible while playing (just the
+                // time, as in the resting pill: the date is in the hover view and the dashboard)
                 RestTime { anchors.verticalCenter: parent.verticalCenter; time: mediaClock.date }
             }
         }
