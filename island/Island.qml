@@ -223,7 +223,8 @@ Item {
         // As a dot (SUPER+I) the pill springs down to a thin glass bar at the top edge
         readonly property real dotW: 72
         readonly property real dotH: 6
-        property real minW: root.dot ? dotW : Theme.idleWidth * 0.85
+        // (72, the dot's width: low enough for the clock-only resting pill, still no sliver)
+        property real minW: root.dot ? dotW : 72
         property real minH: root.dot ? dotH : Theme.restHeight * 0.9
         Behavior on minW { NumberAnimation { duration: Theme.motionSlow; easing.type: Theme.ease } }
         Behavior on minH { NumberAnimation { duration: Theme.motionSlow; easing.type: Theme.ease } }

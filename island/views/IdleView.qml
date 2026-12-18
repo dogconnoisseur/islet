@@ -13,17 +13,21 @@ View {
     id: v
     // Hover: clock, plus media controls whenever a player has a track (even paused).
     readonly property bool hasMedia: Media.player !== null && Media.title !== ""
-    // Resting width (date + time). The playing pill is this plus Theme.mediaExtraWidth.
+    // The width the other resting pills (playing, timer, recording, Claude) start from: never
+    // below Theme.idleWidth, so they keep room for their own content. The playing pill is this
+    // plus Theme.mediaExtraWidth.
     readonly property real restWidth: Math.max(Theme.idleWidth, restRow.implicitWidth + 32)
+    // This pill's own resting width: just around the time (and a shift's hours, on a work day)
+    readonly property real clockWidth: restRow.implicitWidth + 20
     readonly property bool hasClaude: Claude.state !== ""
     readonly property bool showClaude: hasClaude || Claude.hasUsage
     readonly property real expandedWidth: hasMedia || showClaude || Countdown.active || Nvim.hasProblems ? 360 : 300
-    wantW: expanded ? expandedWidth : restWidth
+    wantW: expanded ? expandedWidth : clockWidth
     wantH: expanded ? hoverCol.implicitHeight + 26 : Theme.restHeight
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // ---- resting: date and time ----
+    // ---- resting: the time ----
     Row {
         id: restRow
         anchors.horizontalCenter: parent.horizontalCenter
@@ -38,14 +42,7 @@ View {
             }
         }
 
-        // The date dimmer than the time, with room between them, so the pill reads as the time
-        UiLabel {
-            mono: true          // beside the resting time (RestTime), in the same font
-            anchors.verticalCenter: parent.verticalCenter
-            rightPadding: 9
-            text: Qt.formatDateTime(clock.date, "ddd d MMM")
-            color: Theme.fgSoft
-        }
+        // Just the time (the date is in the hover view and the dashboard)
         RestTime {
             id: restTime
             anchors.verticalCenter: parent.verticalCenter
